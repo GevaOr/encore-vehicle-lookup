@@ -1,12 +1,12 @@
 # Encore vehicle lookup API
 
-[API reference](https://encore-vehicle-lookup.vercel.app/docs) · [Swagger UI](https://encore-vehicle-lookup.vercel.app/swagger) · [OpenAPI](https://encore-vehicle-lookup.vercel.app/openapi.json)
+[API reference](https://encore-api.go-tinker.com/docs) · [Swagger UI](https://encore-api.go-tinker.com/swagger) · [ReDoc](https://encore-api.go-tinker.com/redoc) · [OpenAPI](https://encore-api.go-tinker.com/openapi.json)
 
 A stateless FastAPI service for an Encore insurance voice agent. It accepts a license plate, checks the response from a fixed vehicle service, and returns five vehicle fields or a structured error. It needs no database and receives no customer contact details.
 
 ## Integration with Encore
 
-Encore handles speech, coverage choices and caller confirmation. The `lookup_vehicle` tool sends `POST /vehicle-info` with one text field. Keeping the plate as text preserves leading zeros. The agent can describe the vehicle in English even when the source returns Hebrew values; the API itself does not translate them.
+Encore handles speech, coverage choices and caller confirmation. The `lookup_vehicle` tool sends `POST https://encore-api.go-tinker.com/vehicle-info` with one text field. Keeping the plate as text preserves leading zeros. The agent can describe the vehicle in English even when the source returns Hebrew values; the API itself does not translate them.
 
 The wrapper checks that the returned plate matches the request. It cannot tell whether speech recognition heard the caller correctly, so the agent confirms the plate and vehicle together. A missing vehicle calls for checking the digits; a temporary outage calls for offering a retry, not declaring the vehicle missing.
 
