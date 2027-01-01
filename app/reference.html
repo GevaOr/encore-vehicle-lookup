@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle lookup · API reference</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0 }
+.reference {
+  color-scheme:light;
+  background:#f7f9fc;
+  color:#17253c;
+  font:1rem/1.6 system-ui,sans-serif;
+  padding:clamp(1rem,4vw,2.75rem);
+  overflow-wrap:anywhere;
+}
+.reference * { min-width:0 }
+:focus-visible { outline:3px solid #174bbb; outline-offset:4px }
+@media (forced-colors:active) { :focus-visible { outline-color:Highlight } }
+.wrap { max-width:1060px; margin:auto }
+header,nav,.route,.bar { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+header,.bar { justify-content:space-between }
+header { border-bottom:1px solid #dae1ea; padding-bottom:17px }
+.brand { font-weight:750; letter-spacing:-.02em }
+.brand b { color:#07594f; margin-right:8px }
+a { color:#07594f; text-underline-offset:4px; font-weight:650; min-height:44px; display:inline-flex; align-items:center }
+nav { gap:1rem }
+a:hover { color:#12345e }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(2rem,5vw,2.875rem); line-height:1.2; letter-spacing:-.03em; margin:28px 0 9px }
+h2 { font-size:1.25rem; line-height:1.35; margin:24px 0 10px }
+p { color:#344763; max-width:65ch }
+.route { margin:22px 0 0; padding:14px 16px; background:#fff; border:1px solid #d7dfeb; border-radius:10px }
+code,pre { font:0.9375rem/1.6 ui-monospace,monospace }
+.route code { font-size:1.0625rem; font-weight:700 }
+.method,.status { font:700 0.875rem/1.5 ui-monospace,monospace; background:#d4f5eb; color:#064b40; padding:5px 9px; border-radius:5px }
+.auth { margin-left:auto; color:#344763; font-size:0.9375rem }
+.columns {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%, 22rem),1fr));
+  gap:0 24px;
+}
+section { min-width:0 }
+pre { margin:12px 0 0; padding:clamp(0.75rem,2vw,1rem); background:#142339; color:#d6f6ee; border-radius:10px; white-space:pre-wrap; overflow-wrap:anywhere }
+.bar .status { margin-top:15px }
+.links { margin:20px 0 4px; display:flex; align-items:center; gap:16px; flex-wrap:wrap }
+.primary { background:#07594f; color:white; padding:10px 16px; border-radius:8px; text-decoration:none }
+.primary:hover { background:#064f49; color:white }
+details { border-bottom:1px solid #c1cada }
+details[open] { padding-bottom:16px }
+summary { cursor:pointer; font-weight:600; padding:14px 0; min-height:44px }
+summary code { margin:0 8px; color:#7a3308; font-weight:700 }
+summary:hover { color:#07594f; text-decoration:underline }
+@media(max-width:49rem) {
+  .auth { margin-left:0 }
+  .bar { gap:0 12px }
+}
+@media(max-width:36rem) {
+  header { flex-direction:column; align-items:flex-start; gap:4px; padding-bottom:6px }
+  nav { gap:1.5rem }
+  h1 { margin-top:20px }
+}
+@media(max-width:28rem) {
+  .route { padding:12px; gap:8px }
+  .auth { flex-basis:100% }
+}
+</style>
+</head>
+<body>
+<main class="reference"><div class="wrap">
+<header><span class="brand"><b>API reference</b> v$version</span><nav aria-label="Other API formats"><a href="/redoc">ReDoc</a><a href="/openapi.json">OpenAPI JSON</a></nav></header>
+<h1>Vehicle lookup</h1>
+<p>Find a vehicle by license plate and confirm its make, model, year and color with the caller.</p>
+<div class="route"><span class="method">POST</span><code>$path</code><span class="auth">Bearer token required</span></div>
+<div class="columns">
+<section><h2>Request</h2>
+<p>Send only <code>license_plate</code> as a string of 7 or 8 ASCII digits. Keep leading zeros. Use synthetic data only.</p>
+<pre>Authorization: Bearer &lt;token&gt;
+Content-Type: application/json
+
+$request</pre>
+<h2>Try a lookup</h2>
+<p>In Swagger UI, select <strong>Authorize</strong> and enter your temporary reviewer token without the <code>Bearer</code> prefix. Swagger does not issue tokens. Never use the agent key.</p>
+<div class="links"><a class="primary" href="/swagger">Open Swagger UI <span aria-hidden="true">&nbsp;→</span></a></div></section>
+<section><div class="bar"><h2>Example response</h2><span class="status">200 OK</span></div>
+<pre>$success</pre>
+</section></div>
+<section><h2>Error responses</h2>
+<p>Only a 404 means no match. Expand a status to inspect its JSON. The API never retries automatically.</p>
+$errors
+</section>
+</div></main>
+</body></html>
